@@ -162,7 +162,7 @@ Every hike in `data/hikes.ts` has a `notes` field, but `RecommendationCard` neve
 
 ### T02 — Make the AI route trust only server-side data
 
-**Effort:** Medium (about 3 sessions) · **Status:** Now
+**Effort:** Medium (about 3 sessions) · **Status:** Next
 
 - **Step 1:** Server side. The route accepts and validates only preferences, enforces the notes limit, and scores candidates itself.
 - **Step 2:** Client side. The form sends only preferences, and the notes field shows a character counter.

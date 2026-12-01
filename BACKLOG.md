@@ -1,6 +1,6 @@
 # Seattle Hike Finder — Backlog
 
-Last updated: 2026-11-24
+Last updated: 2026-12-01
 
 This is the working backlog for turning Seattle Hike Finder from a class prototype into a polished, public app for a UX engineering portfolio. Existing functionality stays working while it improves step by step.
 
@@ -10,24 +10,19 @@ This is the working backlog for turning Seattle Hike Finder from a class prototy
 
 This is all you need at the start of a session. The rest of the file is the long-term reference.
 
-**Ready for human review: T27** label rename (Long day = 8 hours, All day = 12 hours).
+**Now: T26 — Make it clear how each hike matches your preferences** (design exploration)
 
-**Now: T02 — Make the AI route trust only server-side data** (step 1 of 2: the server side)
+**Why it matters:** "Why this fits" is a paragraph. Users can't quickly see which preferences a hike meets or misses, especially when the app has to trade off (for example, Hard + 2–3 hours). Making matches and mismatches visible builds trust and pairs with T06.
 
-**Why it matters:** Once the app is on a public URL, anyone could call `/api/personalize` directly with any text and hike data, and spend your OpenAI credits. This is the first blocker before the test deploy.
+**First action:** Sketch 2–3 approaches against the conflict case "2 to 3 hours" + "Hard," then pick a direction (or park it) and write an implementation task.
 
-**First action:** Pick a length limit for the "Anything else?" notes field (somewhere around 300–500 characters). Then open `app/api/personalize/route.ts` and find where it reads `body.hikes`. That's the client-supplied data we'll stop trusting.
+**Done when (exploration):**
+- 2–3 approaches are sketched with that real example.
+- Each is compared against the T26 criteria (scan speed, honesty, visual weight, a11y, AI + fallback, trust).
+- You pick a direction, or decide not to pursue it.
+- An implementation task is written with its own definition of done.
 
-**Done when (step 1):**
-- The route accepts only preferences, checks them against the allowed values, and rejects notes over the limit.
-- The route picks candidate hikes itself from `data/hikes.ts`.
-- A hand-crafted bad request is rejected or safely ignored.
-
-**Step 2 (next session):** Update the form to send only preferences, and show a character counter on the notes field.
-
-**Step 3:** Tidy the AI prompt so "Why this fits" stops repeating what the card already shows.
-
-**Up next:** T03 — Add cost and abuse guardrails · T04 — Deploy to a public URL
+**Up next (engineering):** T02 — Make the AI route trust only server-side data · T03 — Cost/abuse guardrails · T04 — Deploy to a public URL
 
 ---
 
@@ -96,24 +91,20 @@ If your checks turn up a problem, the task goes back to In progress.
 
 ## Work queue
 
-### Ready for human review
-
-- **T27 — Make the total time options distinct**: first version merged in [PR #9](https://github.com/rmue21/seattle-hike-recs/pull/9); label rename waiting on your review and merge
-
 ### Now
 
-- **T02 — Make the AI route trust only server-side data** (P0, Medium; split into three steps)
+- **T26 — Make it clear how each hike matches your preferences** (P1, Research; design exploration in progress)
 
 ### Next
 
-1. **T03 — Add cost and abuse guardrails for the AI route** (P0, Small–Medium)
-2. **T04 — Deploy to a public URL** (P0, Small)
-3. **T05 — Keyboard and screen reader flow** (P0, Medium; can follow the test deploy)
+1. **T02 — Make the AI route trust only server-side data** (P0, Medium; split into three steps)
+2. **T03 — Add cost and abuse guardrails for the AI route** (P0, Small–Medium)
+3. **T04 — Deploy to a public URL** (P0, Small)
 
 ### Later (in rough order)
 
+- T05 — Keyboard and screen reader flow (P0; can follow the test deploy; required before public promotion)
 - T07 — Accessibility and motion polish (P0; must be done before public release)
-- T26 — Make it clear how each hike matches your preferences (P1, *proposed; explore UX approaches first*)
 - T28 — Don't recommend out-of-season or winter-risk hikes without warning (P1, *proposed; explore UX approaches first*)
 - T09 — Unit tests for scoring and API validation (P1; supports T06)
 - T06 — Explain when preferences can't all be met (P1)
@@ -171,7 +162,7 @@ Every hike in `data/hikes.ts` has a `notes` field, but `RecommendationCard` neve
 
 ### T02 — Make the AI route trust only server-side data
 
-**Effort:** Medium (about 3 sessions) · **Status:** Now
+**Effort:** Medium (about 3 sessions) · **Status:** Next
 
 - **Step 1:** Server side. The route accepts and validates only preferences, enforces the notes limit, and scores candidates itself.
 - **Step 2:** Client side. The form sends only preferences, and the notes field shows a character counter.
@@ -289,7 +280,7 @@ Detect conflicting or unsatisfiable preferences in the scoring logic and say so 
 
 ### T26 — Make it clear how each hike matches your preferences
 
-**Effort:** Research first (design exploration), then implementation sized once a direction is chosen · **Status:** Later · ***Proposed; explore approaches before committing to a design***
+**Effort:** Research first (design exploration), then implementation sized once a direction is chosen · **Status:** In progress (design exploration) · ***Proposed; explore approaches before committing to a design***
 
 Help users see which of their preferences a hike meets and which it doesn't. The first step is to compare a few UX approaches, not to build one. A full checklist on every card is one option, not the plan.
 
@@ -391,7 +382,7 @@ Let users pick a starting area from a short list (for example, Seattle, Eastside
 
 ### T27 — Make the total time options distinct
 
-**Effort:** Small · **Status:** Ready for human review. The first version merged in [PR #9](https://github.com/rmue21/seattle-hike-recs/pull/9). A follow-up PR renames the labels so Long day means 8 hours and All day means 12.
+**Effort:** Small · **Status:** Done ([PR #9](https://github.com/rmue21/seattle-hike-recs/pull/9), [PR #10](https://github.com/rmue21/seattle-hike-recs/pull/10))
 
 "Full day" (8 hours) and "All day" (12 hours) read as the same choice. The labels didn't say how long either one was, or that the time includes driving.
 
@@ -402,7 +393,7 @@ Let users pick a starting area from a short list (for example, Seattle, Eastside
   - [x] Each label shows its upper limit in hours.
   - [x] The form says that the time includes driving.
   - [x] Scoring results are unchanged for every option.
-  - [ ] You're happy with the wording (your check).
+  - [x] You're happy with the wording (your check). *(Confirmed 2026-12-01.)*
 
 ### T28 — Don't recommend out-of-season or winter-risk hikes without warning
 
@@ -771,3 +762,4 @@ Product and technical decisions, recorded as they're made.
 | 2026-11-17 | Planning session 2: decisions recorded, Start here and Product focus sections added, T07 moved to P0, T26 proposed | [PR #7](https://github.com/rmue21/seattle-hike-recs/pull/7) |
 | 2026-11-17 | Planning session 3: "Start here" section rewritten in the short check-in format, T26 reframed as a UX exploration | [PR #7](https://github.com/rmue21/seattle-hike-recs/pull/7) |
 | 2026-11-24 | T01 Done: cards show trail notes and a "verify before you go" line with the source link; task status workflow added | [PR #8](https://github.com/rmue21/seattle-hike-recs/pull/8) |
+| 2026-12-01 | T27 Done: total time options are distinct (hours in each label; Long day = 8, All day = 12); wording approved | [PR #9](https://github.com/rmue21/seattle-hike-recs/pull/9), [PR #10](https://github.com/rmue21/seattle-hike-recs/pull/10) |

@@ -27,10 +27,10 @@ At the start of a working session (or when asked to plan):
 2. **Ask two practical questions** (together is fine):
    - How much time do you have?
    - What kind of work do you want—design-heavy, engineering-heavy, mixed, learning, or whatever fits the time?
-3. **Recommend up to three tasks.** Rank by priority, estimated effort, dependencies, and fit to available time and interest. Say briefly why each is a fit, and flag blockers.
+3. **Recommend up to three tasks.** Fit to **available time** and **preferred type of work** first, then priority, effort, and dependencies. Do not always default to the highest-priority backlog item—a lower-priority design exploration can beat a P0 engineering task when that matches the session. Still mention urgent or blocking items briefly if they are being deferred. Say why each recommendation fits, and flag blockers.
 4. **Agree on scope.** Help pick one manageable slice for this session. If the task is larger than the time available, split it into a session-sized step before starting. Confirm what "done for today" means.
 
-If a task is already in progress and the human wants to continue, skip recommendations and confirm the remaining slice instead.
+If a task is already in progress and the human wants to continue, skip recommendations and confirm the remaining slice instead. If they want options instead, recommend alternatives that still respect time and work-type preference.
 
 ## Partnership modes
 

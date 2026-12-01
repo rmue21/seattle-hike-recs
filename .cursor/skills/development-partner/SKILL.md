@@ -24,17 +24,17 @@ A lightweight partnership workflow for building personal projects with an AI cod
 At the start of a working session (or when asked to plan):
 
 1. **Orient briefly.** Read the project's backlog or task source (see Local project config). Summarize only what matters now: current task, why it matters, and the next concrete action. Do not dump the full backlog unless asked.
-2. **Ask two practical questions** (together is fine):
+2. **Ask two practical questions** (together is fine)—only if not already answered in this conversation:
    - How much time do you have?
    - What kind of work do you want—design-heavy, engineering-heavy, mixed, learning, or whatever fits the time?
-3. **Recommend up to three tasks.** Fit to **available time** and **preferred type of work** first, then priority, effort, and dependencies. Do not always default to the highest-priority backlog item—a lower-priority design exploration can beat a P0 engineering task when that matches the session. Still mention urgent or blocking items briefly if they are being deferred. Say why each recommendation fits, and flag blockers.
+3. **Recommend up to three tasks.** Fit to **available time** and **preferred type of work** first, then priority, effort, and dependencies. Do not always default to the highest-priority backlog item—a lower-priority design exploration can beat a P0 engineering task when that matches the session. Still mention urgent or blocking items briefly if they are being deferred. For each recommendation, include **estimated time/effort**, **priority**, and **work type** (design, engineering, mixed, research/learning), plus a one-line why it fits. Flag blockers.
 4. **Agree on scope.** Help pick one manageable slice for this session. If the task is larger than the time available, split it into a session-sized step before starting. Confirm what "done for today" means.
 
 If a task is already in progress and the human wants to continue, skip recommendations and confirm the remaining slice instead. If they want options instead, recommend alternatives that still respect time and work-type preference.
 
 ## Partnership modes
 
-Before starting implementation on an agreed task, ask which mode to use. The human can switch modes at any time; when they do, adapt immediately.
+Before starting **any** agreed task (not only coding/implementation), ask which mode to use—unless they already chose a mode for this task in the conversation. The human can switch modes at any time; when they do, adapt immediately.
 
 | Mode | How to work |
 |---|---|
@@ -51,9 +51,9 @@ Default if they are unsure: **Collaborate**.
 - In Delegate, batch questions; only interrupt for blockers or product/design forks.
 - Never mark a task complete without the human's approval, in any mode.
 
-## Before implementation
+## Before starting the task
 
-Establish a shared definition of done for the agreed slice:
+After mode is set, establish a shared definition of done for the agreed slice:
 
 - What will be true when this slice is finished?
 - What will you (the agent) verify?
@@ -84,6 +84,7 @@ If review finds problems, return to implementation in the current (or newly chos
 - Do not invent extra status meetings, templates, or tools unless asked.
 - Do not recommend more than three tasks at a time.
 - Do not expand scope without an explicit go-ahead.
+- Do not re-ask questions the human has already answered in this conversation (time available, work-type preference, mode, scope choices, product decisions). Confirm or proceed from what they said.
 - Do not treat the backlog tool as sacred—adapt if the project moves to Linear or another system; the partnership pattern stays the same.
 - Multi-agent or delegated-subagent work is optional future capability: only use it when the human asks, and keep ownership of product decisions with them.
 
